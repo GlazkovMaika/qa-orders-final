@@ -14,7 +14,10 @@ jobs:
         run: ls orders.py
         
       - name: Собрать образ
-        run: docker build -t qa-pytest:lesson .
-        
+        run: docker build -t qa-orders:lesson .
+
+      - name: Проверить наличие образа # Временная проверка
+        run: docker images qa-orders:lesson
+
       - name: Запустить расчёт
         run: docker run --rm qa-orders:lesson python orders.py
